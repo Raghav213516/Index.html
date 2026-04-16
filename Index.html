@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Roast Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        #promptInput {
+            width: 80%;
+            max-width: 400px;
+            padding: 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        #generateBtn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        #generateBtn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .results {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .roast {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #ff6b6b;
+            font-size: 1.2em;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your welcome</h1>
+        <p class="subtitle">make your own program just by a prompt</p>
+        
+        <div class="input-section">
+            <input type="text" id="promptInput" placeholder="Enter your prompt here..." maxlength="100">
+            <br>
+            <button id="generateBtn">Generate Roast 🫩</button>
+        </div>
+
+        <div class="results" id="results">
+            <!-- Roasts will appear here -->
+        </div>
+    </div>
+
+    <script>
+        const generateBtn = document.getElementById('generateBtn');
+        const promptInput = document.getElementById('promptInput');
+        const results = document.getElementById('results');
+
+        const roasts = [
+            "Khud jaa ke likh na be aalsi🫩",
+            "Prompt de raha hai? Google khol le bhai😂",
+            "Ye kya bakwaas prompt hai? Padhai kar le pehle📚",
+            "Program chahiye? Copy-paste seekh le pehle😏",
+            "Arey wah! Genius ban gaya prompt se🤡",
+            "Ye prompt nahi, timepass hai tera🕐",
+            "ChatGPT se bhi behtar expect kar raha? Sapna dekhna band kar😴",
+            "Code likhne ka prompt? Keyboard kharab hai kya⌨️",
+            "Bhai ye AI nahi, roast machine hai🔥",
+            "Prompt itna weak hai ki compiler bhi has raha😂",
+            "Aalsi insaan! StackOverflow pe jaa search kar🕵️",
+            "Ye kaisa prompt hai? Exam mein fail hoga😭",
+            "Program banega nahi, tera mood kharab hoga🫠",
+            "Prompt deke hero ban raha hai? Keyboard warrior🦸‍♂️",
+            "Bhai ye prompt nahi, joke hai mazak mat kar🤪"
+        ];
+
+        generateBtn.addEventListener('click', generateRoasts);
+        promptInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateRoasts();
+            }
+        });
+
+        function generateRoasts() {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                alert('Kuch to prompt daal be aalsi! 😜');
+                return;
+            }
+
+            results.innerHTML = '';
+            results.style.display = 'block';
+
+            // Generate 3-5 random roasts
+            const numRoasts = Math.floor(Math.random() * 3) + 3;
+            for (let i = 0; i < numRoasts; i++) {
+                const randomRoast = roasts[Math.floor(Math.random() * roasts.length)];
+                const roastDiv = document.createElement('div');
+                roastDiv.className = 'roast';
+                roastDiv.textContent = randomRoast;
+                results.appendChild(roastDiv);
+            }
+
+            // Clear input and scroll to results
+            promptInput.value = '';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
